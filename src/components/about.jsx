@@ -97,8 +97,9 @@ class About extends React.Component {
                           style={{ textAlign: "center" }}
                         >
                           <img
+                            src={myImage}
                             className="img-fluid rounded b-shadow-a"
-                            alt=""
+                            alt="Lin Geyu"
                           />
                         </div>
                       </div>
