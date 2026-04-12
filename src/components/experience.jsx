@@ -3,6 +3,7 @@ import nus from "../img/nus_logo.jpeg";
 import paypal from "../img/paypal_logo.png";
 import agoda from "../img/agoda_logo.jpeg";
 import i2r from '../img/astar_i2r_horizontal-logo_rgb.png';
+import ocbc from '../img/ocbc_logo.jpg';
 
 class Experience extends React.Component {
     constructor() {
@@ -12,7 +13,7 @@ class Experience extends React.Component {
                 {
                     id: 0,
                     company: "OCBC",
-                    logo: null,
+                    logo: ocbc,
                     title: "Data Scientist",
                     Responsibility: ["Central AI service"],
                     Date: "2025 - Present"
