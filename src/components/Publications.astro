@@ -1,0 +1,102 @@
+---
+const publications = [
+  {
+    title: 'MERaLiON-AudioLLM: Advancing Speech and Language Understanding for Singapore',
+    authors: 'Y He, Z Liu, Lin Geyu, S Sun, B Wang, W Zhang, X Zou, NF Chen, AT Aw',
+    venue: 'ACL 2025 - System Demonstrations',
+    year: '2025',
+    type: 'conference',
+  },
+  {
+    title: 'Audiobench: A universal benchmark for audio large language models',
+    authors: 'B Wang, X Zou, Lin Geyu, S Sun, Z Liu, W Zhang, Z Liu, AT Aw, NF Chen',
+    venue: 'NAACL 2025',
+    year: '2025',
+    type: 'conference',
+  },
+  {
+    title: 'Personality-aware Student Simulation for Conversational Intelligent Tutoring Systems',
+    authors: 'Z Liu, SX Yin, Lin Geyu, NF Chen',
+    venue: 'EMNLP 2024 - Main',
+    year: '2024',
+    type: 'conference',
+  },
+  {
+    title: 'Resilience of Large Language Models for Noisy Instructions',
+    authors: 'B Wang, C Wei, Z Liu, Lin Geyu, NF Chen',
+    venue: 'EMNLP 2024 - Findings',
+    year: '2024',
+    type: 'conference',
+  },
+  {
+    title: 'Crossln: An Efficient Instruction Tuning Approach for Cross-Lingual Knowledge Alignment',
+    authors: 'Lin Geyu, B Wang, Z Liu, NF Chen',
+    venue: 'SUMEval-2 at COLING 2025',
+    year: '2025',
+    type: 'workshop',
+  },
+  {
+    title: 'CRAFT: Extracting and Tuning Cultural Instructions from the Wild',
+    authors: 'B Wang, Lin Geyu, Z Liu, C Wei, NF Chen',
+    venue: 'C3NLP at ACL 2024',
+    year: '2024',
+    type: 'workshop',
+    award: 'Best Paper Award',
+  },
+  {
+    title: 'Mowe-audio: Multitask audioilms with mixture of weak encoders',
+    authors: 'W Zhang, S Sun, B Wang, X Zou, Z Liu, Y He, Lin Geyu, NF Chen, AT Aw',
+    venue: 'ICASSP 2025',
+    year: '2025',
+    type: 'conference',
+  },
+];
+
+function highlightAuthor(authors: string): string {
+  return authors.replace(/\bLin Geyu\b/g, '<strong class="text-white font-semibold">Lin Geyu</strong>');
+}
+---
+
+<section id="publications" class="py-20 sm:py-28">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Publications</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto">
+        My academic contributions in machine learning, natural language processing, and audio processing.
+      </p>
+      <div class="w-20 h-1 bg-primary mx-auto rounded-full mt-4"></div>
+    </div>
+
+    <div class="space-y-4">
+      {publications.map((pub) => (
+        <div class="group bg-dark-light border border-dark-lighter rounded-xl p-6 hover:border-primary/30 transition-all duration-300">
+          <div class="flex items-start justify-between gap-4 mb-3">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                {pub.year}
+              </span>
+              <span class={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium ${
+                pub.type === 'conference'
+                  ? 'bg-green-500/10 text-green-400 border border-green-500/20'
+                  : 'bg-purple-500/10 text-purple-400 border border-purple-500/20'
+              }`}>
+                {pub.type === 'conference' ? 'Conference' : 'Workshop'}
+              </span>
+            </div>
+            {pub.award && (
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M10 1l2.928 6.472L20 8.236l-5 5.28L16.18 20 10 16.472 3.82 20 5 13.516 0 8.236l7.072-.764z" />
+                </svg>
+                {pub.award}
+              </span>
+            )}
+          </div>
+          <h3 class="text-white font-semibold text-base mb-2 group-hover:text-primary transition-colors">{pub.title}</h3>
+          <p class="text-gray-400 text-sm mb-2" set:html={highlightAuthor(pub.authors)} />
+          <p class="text-gray-500 text-sm italic">{pub.venue}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

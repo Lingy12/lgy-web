@@ -1,0 +1,114 @@
+---
+const base = import.meta.env.BASE_URL;
+
+const experiences = [
+  {
+    company: 'OCBC',
+    logo: 'ocbc_logo.jpg',
+    title: 'Data Scientist',
+    responsibilities: ['Central AI service'],
+    date: '2025 - Present',
+  },
+  {
+    company: 'Institute for Infocomm Research, Agency of Science Technology & Research',
+    logo: 'astar_i2r_horizontal-logo_rgb.png',
+    title: 'Research Engineer',
+    responsibilities: [
+      'Customize distributed training pipeline which utilize mosaic, pytorch and transformers library to customize distributed behavior which scales the training to 320 H100 GPU cards and train the MERaLION 2 model, also finetuning the whisper towards Singapore local context.',
+      'Structured 200k hours open-sourced speech data into uniformed huggingface datasets format to support training of large speech foundation model.',
+      'Research the methodologies of enhancing large language model to improve the multilingual consistency of the models using instruction finetuning.',
+      'Build Pytorch model training pipeline to improve speech evaluation for unseen data by introducing objective metric combining with human label.',
+    ],
+    date: '2023 May - 2025 Oct',
+  },
+  {
+    company: 'Agoda',
+    logo: 'agoda_logo.jpeg',
+    title: 'Data Science and Machine Learning Intern',
+    responsibilities: [
+      'Design the system to support online reinforcement learning',
+      'Implement general Reinforcement Learning framework with different exploration algorithm',
+      'Adapt different use cases with respect to the framework',
+    ],
+    date: '2022 Aug - 2023 May',
+  },
+  {
+    company: 'NUS Ubicomp Lab',
+    logo: 'nus_logo.jpeg',
+    title: 'Research Intern',
+    responsibilities: [
+      'Develop Android Application to support data collection from Esense earbuds device (Accelerometer, gyroscope)',
+      'Collect face touching activity data using earbuds sensor for 30 participants',
+      'Implement 1DCNN, LSTM model for activity recognition (classification)',
+    ],
+    date: '2020 Dec - 2022 May',
+  },
+  {
+    company: 'PayPal',
+    logo: 'paypal_logo.png',
+    title: 'Software Engineer Intern',
+    responsibilities: [
+      'Develop Internal Issue Tracker using ReactJS, Springboot and Mongo DB',
+      'Design API for website to fetch issue information from JIRA',
+      'Support Auto email of the summary and analysis of issue',
+      'Improve regression testing by creating java aspect to precreate data and fetch data directly during test time',
+      'Reduce regression test time by 40%',
+    ],
+    date: '2021 Jan - 2021 July',
+  },
+];
+---
+
+<section id="experience" class="py-20 sm:py-28 bg-dark-light/50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Work Experience</h2>
+      <p class="text-gray-500">Professional Experience</p>
+      <div class="w-20 h-1 bg-primary mx-auto rounded-full mt-4"></div>
+    </div>
+
+    <div class="relative">
+      <!-- Timeline line -->
+      <div class="absolute left-0 md:left-1/2 md:-translate-x-px top-0 bottom-0 w-0.5 bg-dark-lighter"></div>
+
+      {experiences.map((exp, index) => (
+        <div class={`relative flex items-start mb-12 ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
+          <!-- Timeline dot -->
+          <div class="absolute left-0 md:left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-dark z-10 mt-6"></div>
+
+          <!-- Content card -->
+          <div class={`ml-8 md:ml-0 md:w-1/2 ${index % 2 === 0 ? 'md:pl-12' : 'md:pr-12'}`}>
+            <div class="bg-dark-light border border-dark-lighter rounded-xl p-6 hover:border-primary/30 transition-colors duration-300">
+              <div class="flex items-start gap-4 mb-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-white rounded-lg p-1.5 flex items-center justify-center">
+                  <img
+                    src={`${base}images/${exp.logo}`}
+                    alt={exp.company}
+                    class="max-w-full max-h-full object-contain"
+                  />
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-lg font-semibold text-white">{exp.title}</h3>
+                  <p class="text-primary text-sm">{exp.company}</p>
+                  <p class="text-gray-500 text-sm mt-1">{exp.date}</p>
+                </div>
+              </div>
+              <ul class="space-y-2">
+                {exp.responsibilities.map((item) => (
+                  <li class="text-gray-400 text-sm flex items-start gap-2">
+                    <span class="text-primary mt-1.5 flex-shrink-0">
+                      <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 8 8">
+                        <circle cx="4" cy="4" r="3" />
+                      </svg>
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

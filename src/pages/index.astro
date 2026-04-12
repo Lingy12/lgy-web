@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Publications from '../components/Publications.astro';
+import Projects from '../components/Projects.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Layout title="Lin Geyu | ML Engineer & Researcher">
+  <Navbar />
+  <main>
+    <Hero />
+    <About />
+    <Experience />
+    <Publications />
+    <Projects />
+    <Contact />
+  </main>
+
+  <!-- Back to top button -->
+  <button
+    id="back-to-top"
+    class="fixed bottom-8 right-8 z-50 w-10 h-10 bg-primary hover:bg-primary-dark text-white rounded-full shadow-lg opacity-0 invisible transition-all duration-300 flex items-center justify-center"
+    aria-label="Back to top"
+  >
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </button>
+</Layout>
+
+<script>
+  const btn = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      btn?.classList.remove('opacity-0', 'invisible');
+      btn?.classList.add('opacity-100', 'visible');
+    } else {
+      btn?.classList.add('opacity-0', 'invisible');
+      btn?.classList.remove('opacity-100', 'visible');
+    }
+  });
+  btn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
